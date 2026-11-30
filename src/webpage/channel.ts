@@ -38,6 +38,7 @@ import {Tag} from "./tag.js";
 import {CDNParams} from "./utils/cdnParams.js";
 import {TypeBox} from "./typeBox.js";
 import {Hover} from "./hover.js";
+import {getPreferences} from "./utils/storage/userPreferences.js";
 
 class Channel extends SnowFlake {
 	editing!: Message | null;
@@ -296,14 +297,20 @@ class Channel extends SnowFlake {
 			function (this: Channel) {
 				navigator.clipboard.writeText(this.id);
 			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
+			},
 		);
 	}
-	unmuteChannel() {
+	async unmuteChannel() {
 		const mute_config = {
 			selected_time_window: -1,
 			end_time: 0,
 		};
-		fetch(this.info.api + "/users/@me/guilds/" + this.guild.id + "/settings", {
+		await fetch(this.info.api + "/users/@me/guilds/" + this.guild.id + "/settings", {
 			method: "PATCH",
 			headers: this.headers,
 			body: JSON.stringify({

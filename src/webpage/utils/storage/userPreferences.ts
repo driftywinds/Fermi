@@ -59,6 +59,8 @@ export class UserPreferences {
 	showToday = true;
 	clockFormatOverride: ClockFormatOverride = ClockFormatOverride.automatic;
 	tracking: StripTracking = StripTracking.all;
+	advancedInfo = false;
+	clientInfo = false;
 
 	constructor(init?: Partial<UserPreferences>) {
 		Object.assign(this, init);
@@ -75,7 +77,7 @@ export async function setPreferences(prefs: UserPreferences): Promise<void> {
 
 //region Migration from untyped storage
 async function migrateOldPreferences(): Promise<void> {
-	const prefs = await getPreferences();
+	const prefs = getPreferences();
 	const oldBlogUpdates = localStorage.getItem("blogUpdates");
 	let mod = false;
 

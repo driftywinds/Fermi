@@ -948,11 +948,16 @@ export async function showusersettings(localuser: Localuser) {
 					form.addTextInput(I18n.localuser.reset2FACode(), "code", {required: true});
 				});
 			} else {
+				const letters = [..."ABCDEFGHIJKLMNPQRSTUVWXYZ234567"];
 				twofa.addSubButtonInput(I18n.localuser["2faEnable"](), async (sub) => {
-					let secret = "";
-					for (let i = 0; i < 18; i++) {
-						secret += "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[Math.floor(Math.random() * 32)];
-					}
+					const v = 256 - (256 % letters.length);
+					const r = [...crypto.getRandomValues(new Uint8Array(100))].filter((_) => _ < v);
+
+					const secret = new Array(18)
+						.fill("")
+						.map(() => letters[Math.floor(r.pop()! % letters.length)])
+						.join("");
+
 					const form = sub.addForm(
 						"",
 						(_: any) => {

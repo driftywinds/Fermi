@@ -233,6 +233,7 @@
 	"localuser": {
 		"security": "Sécherheet",
 		"advanced": "Erweidert Astellungen",
+		"danger": "Geforenzon",
 		"2faCode:": "Code:",
 		"2fa": "2FA-Astellungen",
 		"2faDisable": "2FA desaktivéieren",
@@ -251,7 +252,7 @@
 		"changeEmail": "E-Mail-Adress änneren",
 		"changePassword": "Passwuert änneren",
 		"changeUsername": "Benotzernumm änneren",
-		"clearCache": "Cache eidelmaachen",
+		"clearCache": "Cache eidel maachen",
 		"connections": "Verbindungen",
 		"deleteAccountButton": "Kont läschen",
 		"description": "Beschreiwung:",
